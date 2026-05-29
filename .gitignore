@@ -1,0 +1,22 @@
+# Python Virtual Environments
+venv/
+env/
+
+# PySpark / Kafka Logs
+logs/
+*.log
+metastore_db/
+derby.log
+checkpoint/
+
+# Local Data & Vector DBs
+data/
+faiss_index/
+*.parquet
+*.csv
+
+# OS & IntelliJ Files
+.DS_Store
+.idea/
+*.iml
+__pycache__/

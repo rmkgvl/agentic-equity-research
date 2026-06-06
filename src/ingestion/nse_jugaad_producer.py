@@ -4,6 +4,7 @@ import time
 from datetime import date, timedelta
 from kafka import KafkaProducer
 import pandas as pd
+import sys
 
 # =====================================================================
 # THE MONKEY PATCH: Fixes the library's local directory creation bug
@@ -42,7 +43,7 @@ def fetch_and_stream_nse_data(ticker_symbol: str, days_back: int = 150):
         df['DATE'] = pd.to_datetime(df['DATE'])
         df = df.sort_values(by='DATE')
 
-        print(f"Retrieved {len(df)} trading days. Beginning stream into Kafka...")
+        print(f"Retrieved {len(df)} trading days. Blasting stream into Kafka instantly...")
 
         for index, row in df.iterrows():
             payload = {
@@ -56,10 +57,6 @@ def fetch_and_stream_nse_data(ticker_symbol: str, days_back: int = 150):
             }
 
             producer.send(KAFKA_TOPIC, value=payload)
-            print(f"Sent to Kafka: {payload['ticker']} | Date: {payload['timestamp']} | Close: {payload['close']}")
-
-            # 0.2-second delay to speed up historical catch-up
-            time.sleep(0.2)
 
     except Exception as e:
         print(f"An error occurred while fetching NSE data: {e}")
@@ -68,6 +65,10 @@ def fetch_and_stream_nse_data(ticker_symbol: str, days_back: int = 150):
         print("\n[SUCCESS] Ingestion complete. Kafka topic is fully populated.")
 
 if __name__ == "__main__":
-    target_ticker = "RELIANCE"
-    # Fetching 150 calendar days to guarantee over 100 structural trading sessions
+    # Enforce strict argument checks
+    if len(sys.argv) < 2 or not sys.argv[1].strip():
+        print("[CRITICAL ERROR] Target ticker symbol was not supplied to the ingestion worker execution command.")
+        sys.exit(1)
+
+    target_ticker = sys.argv[1].upper().strip()
     fetch_and_stream_nse_data(target_ticker, days_back=150)

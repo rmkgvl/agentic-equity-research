@@ -1,7 +1,19 @@
-yfinance==0.2.37
-kafka-python==2.0.2
+# --- Core UI & AI Orchestration ---
+streamlit==1.32.0
+google-generativeai>=0.4.0
+
+# --- Data Engineering & Processing ---
 pyspark==3.5.0
+kafka-python==2.0.2
 pandas==2.2.1
+
+# --- Web Scraping & Ingestion ---
+yfinance==0.2.37
+jugaad-data==0.33.1
+requests==2.31.0
+beautifulsoup4==4.12.3
+
+# --- RAG & Embeddings (Kept from original Qualitative Engines) ---
 langchain==0.1.13
 faiss-cpu==1.8.0
 sentence-transformers==2.6.1
